@@ -1,16 +1,16 @@
 /* One Map · menú del sitio, idioma y modo noche para las páginas nuevas (Planes). */
 (function () {
   var NAV = {
-    es: ['Mapa One', 'Conectores', 'Planes'],
-    en: ['One Map', 'Connectors', 'Plans'],
-    de: ['One-Karte', 'Konnektoren', 'Pläne'],
-    pt: ['Mapa One', 'Conectores', 'Planos'],
-    'pt-br': ['Mapa One', 'Conectores', 'Planos'],
-    fr: ['Carte One', 'Connecteurs', 'Offres'],
-    it: ['Mappa One', 'Connettori', 'Piani'],
-    pl: ['Mapa One', 'Konektory', 'Plany']
+    es: ['Mapa One', 'Conectores', 'Planes', 'IA en Factorial'],
+    en: ['One Map', 'Connectors', 'Plans', 'AI in Factorial'],
+    de: ['One-Karte', 'Konnektoren', 'Pläne', 'KI in Factorial'],
+    pt: ['Mapa One', 'Conectores', 'Planos', 'IA na Factorial'],
+    'pt-br': ['Mapa One', 'Conectores', 'Planos', 'IA na Factorial'],
+    fr: ['Carte One', 'Connecteurs', 'Offres', 'L’IA dans Factorial'],
+    it: ['Mappa One', 'Connettori', 'Piani', 'L’AI in Factorial'],
+    pl: ['Mapa One', 'Konektory', 'Plany', 'AI w Factorial']
   };
-  var PAGES = ['', 'connectors/', 'plans/'];
+  var PAGES = ['', 'connectors/', 'plans/', 'ai/'];
   var NAMES = { es: 'Español', en: 'English', de: 'Deutsch', pt: 'Português (Portugal)', 'pt-br': 'Português (Brasil)', fr: 'Français', it: 'Italiano', pl: 'Polski' };
   var qs = new URLSearchParams(location.search);
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }

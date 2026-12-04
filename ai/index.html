@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Factorial · IA en Factorial</title>
+<script>(function(){var t=new URLSearchParams(location.search).get("theme");try{if(t!=="dark"&&t!=="light")t=localStorage.getItem("onemap-theme")}catch(e){}if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>
+.ai h2{font-size:clamp(30px,4.4vw,48px);letter-spacing:-0.035em;font-weight:400;line-height:1.05}
+.ai .sub{font-size:18px;color:var(--ink-2);margin-top:8px;max-width:760px}
+.sechead{display:flex;gap:22px;align-items:center;margin-bottom:28px}
+.badge{flex:0 0 auto;width:84px;height:84px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 10px 30px -12px rgba(255,53,94,.35)}
+.sechead small{display:block;font-size:14px;color:var(--ink-3);margin-bottom:4px}
+
+/* dos formas */
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.two .card{display:grid;gap:14px;align-content:start;padding:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:14.5px;justify-self:start}
+.two h3{font-size:24px;letter-spacing:-0.02em;font-weight:400}
+.two p{color:var(--ink-2);font-size:15.5px}
+.two .cap{font-size:14px;color:var(--ink-2)}
+.ui{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;font-size:13.5px}
+.ui-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:500}
+.ui-h .st{margin-left:auto;font-size:12px;font-weight:500;color:var(--r140);background:var(--r10);border-radius:999px;padding:2px 10px}
+.ui-b{padding:14px;display:grid;gap:12px}
+.bub{justify-self:end;background:var(--ink-50);border-radius:12px;padding:8px 12px;max-width:80%}
+.ans{display:flex;gap:8px;align-items:flex-start}
+.bars{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center;padding-left:26px;color:var(--ink-2);font-size:12.5px}
+.bars i{display:block;height:8px;border-radius:999px;background:linear-gradient(90deg,#FFB547,#FF355E 60%,#E879A6)}
+.askbox{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink-3)}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center}
+.item .ic{grid-row:1/4;width:30px;height:30px;border-radius:8px;background:var(--ink-50);display:grid;place-items:center}
+.item .k{font-size:11.5px;color:var(--r140);grid-column:2/4}
+.item .n{font-weight:500}
+.item .v{font-weight:500;text-align:right}
+.item .ok{grid-column:2/4;display:flex;gap:6px;align-items:center;color:var(--ink-2);font-size:12.5px}
+.tick{flex:0 0 auto;width:16px;height:16px;border-radius:50%;background:var(--red);display:inline-grid;place-items:center}
+
+/* planes personales */
+.alt{background:var(--ink-50);margin-top:56px;padding:56px 0}
+.usage{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px;margin-bottom:18px}
+.usage b{font-weight:500}
+.usage span{color:var(--ink-2)}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.plan{position:relative;display:grid;gap:10px;align-content:start;padding:24px}
+.plan.hot{border:2px solid var(--red);box-shadow:0 14px 40px -18px rgba(255,53,94,.45)}
+.plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:12.5px;font-weight:500;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.plan .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.plan .top b{font-size:28px;font-weight:400;letter-spacing:-0.02em}
+.plan .top span{font-size:22px}
+.plan .for{color:var(--r140);font-size:14.5px}
+.meter{height:9px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:999px;background:var(--red)}
+.mult{font-size:13px;color:var(--ink-2);min-height:18px}
+.plan hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.plan h4{font-size:15px;font-weight:500}
+.roles{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px}
+.roles li{display:flex;gap:10px;align-items:center}
+.roles li .tick{width:20px;height:20px}
+.roles li.off{color:var(--ink-3)}
+.roles li.off .tick{background:none;border:1.5px solid var(--line)}
+.ai h3.mid{font-size:24px;font-weight:400;letter-spacing:-0.02em;margin:44px 0 20px}
+.capg{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.capg .ico{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;color:var(--red);margin-bottom:14px}
+.capg .ico.solid{background:var(--red);border-color:var(--red);color:#fff}
+.capg p{font-size:15px;color:var(--ink-2)}
+.capg p b{color:var(--ink);font-weight:600}
+.example{margin-top:30px;background:var(--panel);border-radius:16px;padding:18px 22px;font-size:15.5px}
+.example b{color:var(--red);font-weight:500}
+
+/* créditos */
+.credits{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.credits .card{display:flex;flex-direction:column;gap:6px;padding:24px}
+.credits .card.hot{border:2px solid var(--red)}
+.credits h4{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:400;margin-bottom:8px}
+.big{font-size:64px;line-height:1;color:var(--red);letter-spacing:-0.04em}
+.credits .lead{color:var(--ink-2);font-size:14.5px;margin-bottom:6px}
+.rows{display:grid}
+.rows div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.rows b{font-weight:600;color:var(--red);white-space:nowrap}
+.rows .v{white-space:nowrap}
+.rows .tot{font-weight:500}
+.soon{font-size:12px;color:var(--ink-2);background:var(--ink-50);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.note{margin-top:auto;padding-top:18px;font-size:14px;color:var(--ink-2)}
+.note b{color:var(--red);font-weight:600}
+.more{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.more b{display:block;color:var(--red);font-weight:600;font-size:15px}
+.more span{font-size:13px;color:var(--ink-2)}
+.fine{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3);max-width:900px}
+@media (max-width:600px){ .sechead{gap:14px} .badge{width:62px;height:62px} .badge svg{width:34px;height:34px} .usage{grid-template-columns:1fr} .big{font-size:52px} }
+</style>
+</head>
+<body>
+<header class="head sunrise">
+  <div class="head-in">
+    <div class="head-top">
+      <small id="t-eyebrow"></small>
+      <div class="head-tools">
+        <button class="tbtn" id="themeBtn" type="button" aria-label="Night mode" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+        <label class="tbtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><select id="langSel" aria-label="Idioma / Language"></select></label>
+      </div>
+    </div>
+    <div>
+      <h1 id="t-title"></h1>
+      <p class="lede" id="t-lede"></p>
+    </div>
+  </div>
+</header>
+<main class="ai" id="app"></main>
+<script src="../site.js"></script>
+<script src="i18n.js"></script>
+<script>
+const lang = SITE.lang, t = AI_I18N[lang] || AI_I18N.en;
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const ONE = (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="og${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB547"/><stop offset=".5" stop-color="#FF355E"/><stop offset="1" stop-color="#B7A6F2"/></linearGradient></defs><g fill="none" stroke="url(#og${s})" stroke-width="7" stroke-linecap="round"><path d="M12 8.5a14 14 0 0 1 16 0"/><path d="M31.5 12a14 14 0 0 1 0 16"/><path d="M28 31.5a14 14 0 0 1-16 0"/><path d="M8.5 28a14 14 0 0 1 0-16"/></g></svg>`;
+const SPARK = (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#FF355E" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 4c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5C7.7 9.9 9.4 8.2 10 4z"/><path d="M18.5 2v5M16 4.5h5" stroke-linecap="round"/></svg>`;
+const TICK = '<span class="tick"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></span>';
+const I = p => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const CAPI = [
+  '<circle cx="12" cy="8" r="4"/><path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4"/>',
+  '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".0"/>',
+  '<path d="M4.5 16a8 8 0 1 1 15 0"/><path d="m12 13 3.5-4"/>',
+  '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 21v-5h-5"/>',
+  '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+];
+// qué roles marca cada plan (Free, Basic, Plus, Max), como en el one pager
+const FIT = [[1,0,0,0,0,0,0],[1,0,1,0,0,0,0],[1,1,1,1,1,1,0],[0,1,1,1,1,1,1]];
+const NAMES = ['Free', 'Basic', 'Plus', 'Max'], METER = [3, 6, 28, 100];
+const CAL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>';
+
+document.documentElement.lang = lang;
+document.title = 'Factorial · ' + t.nav;
+document.getElementById('t-eyebrow').textContent = t.eyebrow;
+document.getElementById('t-title').textContent = t.title;
+document.getElementById('t-lede').textContent = t.lede;
+SITE.bar('ai/'); SITE.theme(document.getElementById('themeBtn')); SITE.langSelect(document.getElementById('langSel'));
+
+const bars = [100, 62, 43, 19];
+let h = `<div class="wrap"><section class="blk"><p class="eb">${esc(t.twoWays)}</p><div class="two">
+  <div class="card"><span class="chip">${ONE(22)} ${esc(t.oneChip)}</span><h3>${esc(t.oneH)}</h3><p>${esc(t.oneP)}</p>
+    <div class="ui"><div class="ui-h">${ONE(18)} One</div><div class="ui-b">
+      <div class="bub">${esc(t.chatQ)}</div>
+      <div class="ans">${ONE(18)}<span>${esc(t.chatA)}</span></div>
+      <div class="bars">${t.cats.map((c, i) => `<span>${esc(c)}</span><i style="width:${bars[i]}%"></i>`).join('')}</div>
+      <div class="askbox"><span>${esc(t.ask)}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF355E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3z"/></svg></div>
+    </div></div>
+    <p class="cap">${esc(t.oneCap)}</p></div>
+  <div class="card"><span class="chip">${SPARK(22)} ${esc(t.agChip)}</span><h3>${esc(t.agH)}</h3><p>${esc(t.agP)}</p>
+    <div class="ui"><div class="ui-h">${SPARK(18)} ${esc(t.agChip)}<span class="st">${esc(t.running)}</span></div><div class="ui-b">
+      <div class="item"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M14.5 8.5h-3.2a1.8 1.8 0 0 0 0 3.6h1.4a1.8 1.8 0 0 1 0 3.6H9.5M12 7v1.5M12 15.7v1.5"/></svg></span><span class="k">${esc(t.exp[0])}</span><span class="n">${esc(t.exp[1])}</span><span class="v">${esc(t.exp[2])}</span><span class="ok">${TICK}${esc(t.exp[3])}</span></div>
+      <div class="item"><span class="ic">${CAL.replace('20','16').replace('20','16')}</span><span class="k">${esc(t.shift[0])}</span><span class="n">${esc(t.shift[1])}</span><span class="v">${esc(t.shift[2])}</span><span class="ok">${TICK}${esc(t.shift[3])}</span></div>
+    </div></div>
+    <p class="cap">${esc(t.agCap)}</p></div>
+</div></section></div>`;
+
+h += `<section class="alt"><div class="wrap">
+  <div class="sechead"><span class="badge">${ONE(46)}</span><div><small>${esc(t.s1)}</small><h2>One</h2><p class="sub">${esc(t.s1Sub)}</p></div></div>
+  <div class="usage"><b>${esc(t.usage)}</b><span>${esc(t.usageNote)}</span></div>
+  <div class="plans">${t.plans.map((p, i) => `<div class="card plan${i === 2 ? ' hot' : ''}">${i === 2 ? `<span class="tag">${esc(t.best)}</span>` : ''}
+    <div class="top"><b>${NAMES[i]}</b><span>${esc(p[0])}</span></div><span class="for">${esc(p[1])}</span>
+    <div class="meter"><i style="width:${METER[i]}%"></i></div><span class="mult">${esc(p[2])}</span><hr>
+    <h4>${esc(t.suited)}</h4><ul class="roles">${t.roles.map((r, j) => `<li class="${FIT[i][j] ? '' : 'off'}">${TICK}${esc(r)}</li>`).join('')}</ul></div>`).join('')}</div>
+  <h3 class="mid">${esc(t.capT)}</h3>
+  <div class="capg">${t.cap.map((c, i) => `<div><span class="ico${i === 4 ? ' solid' : ''}">${I(CAPI[i])}</span><p><b>${esc(c[0])}</b> ${esc(c[1])}</p></div>`).join('')}</div>
+  <div class="example"><b>${esc(t.exT)}</b> ${esc(t.ex)}</div>
+</div></section>`;
+
+h += `<div class="wrap"><section class="blk">
+  <div class="sechead"><span class="badge">${SPARK(42)}</span><div><small>${esc(t.s2)}</small><h2>${esc(t.agTitle)}</h2><p class="sub">${esc(t.s2Sub)}</p></div></div>
+  <div class="credits">
+    <div class="card"><h4><span style="color:var(--red)">${CAL}</span>${esc(t.incT)}</h4><span class="big">10%</span><p class="lead">${esc(t.incP)}</p>
+      <div class="rows">${t.subs.map(s => `<div><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join('')}</div>
+      <p class="note"><b>${esc(t.bonus[0])}</b> ${esc(t.bonus[1])}</p></div>
+    <div class="card"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF355E" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>${esc(t.cpaT)}</h4>
+      <div class="rows">${t.acts.map(a => `<div><span>${esc(a[0])}</span>${a[1] ? `<b>${esc(a[1])}</b>` : `<span class="soon">${esc(t.soon)}</span>`}</div>`).join('')}</div>
+      <div class="more"><b>${esc(t.more)}</b><span>${esc(t.moreP)}</span></div></div>
+    <div class="card hot"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF355E" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4v16h16M9 16v-4M13 16V8M17 16v-6"/></svg>${esc(t.exmT)}</h4>
+      <div class="rows">${t.exm.map(e => `<div><span>${esc(e[0])}</span><span class="v">${esc(e[1])}</span></div>`).join('')}<div class="tot"><span>${esc(t.total[0])}</span><b>${esc(t.total[1])}</b></div></div>
+      <p class="note">${esc(t.pool)}</p></div>
+  </div>
+  <p class="fine">${esc(t.fine)}</p>
+</section></div>`;
+document.getElementById('app').innerHTML = h;
+</script>
+</body>
+</html>
